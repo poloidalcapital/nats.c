@@ -1,24 +1,56 @@
-This release_2.6.1 branch was created using the commit hash for release 2.6.1
+This release_3.7.0 branch was created using the commit hash for release 3.7.0
 5d057f66f897279975f1c8eb61c1ccaaf1a7ae01
 Note that tags were lost when the repo was forked so look in the original repo for release tags and the hash.
 
 It was then build as follows:
 
+apt install libssl-dev
+
+edit the top level CMakeLists.txt as follows
+
+#include(CTest)
+option(NATS_BUILD_EXAMPLES "Build examples" OFF)
+option(NATS_BUILD_STREAMING "Build NATS Streaming" OFF)
+option(NATS_BUILD_LIB_SHARED "Build shared library" OFF)
+#add_subdirectory(test)
+#add_subdirectory(test/dylib)
+
 cmake -E make_directory build; cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release
-make install
-cd ..
+
+make all
+cd src
+
+sudo make install
+
+[100%] Built target nats_static
+Install the project...
+-- Install configuration: "Release"
+-- Installing: /usr/local/lib/libnats_static.a
+-- Installing: /usr/local/include/nats.h
+-- Installing: /usr/local/include/nats/nats.h
+-- Installing: /usr/local/include/nats/status.h
+-- Installing: /usr/local/include/nats/version.h
+-- Installing: /usr/local/include/nats/adapters/libevent.h
+-- Installing: /usr/local/include/nats/adapters/libuv.h
+
+cd ../..
+
 mkdir include
+mkdir include/nats
+mkdir include/nats/adapters
 mkdir lib
 mkdir release
 
-cp /usr/local/include/unity/unity.h ./include/
-cp /usr/local/include/unity/unity_internals.h ./include/
-cp /usr/local/lib/libunity.a ./lib
+cp /usr/local/lib/libnats_static.a ./lib
+cp /usr/local/include/nats.h ./include
+cp /usr/local/include/nats/nats.h ./include/nats
+cp /usr/local/include/nats/status.h ./include/nats
+cp /usr/local/include/nats/version.h ./include/nats
+cp /usr/local/include/nats/adapters/libevent.h ./include/nats/adapters
+cp /usr/local/include/nats/adapters/libuv.h ./include/nats/adapters
 
-tar cvf 2.6.1_release.tar ./include ./lib
-mv 2.6.1_release.tar ./release/
-
-Note: Only the static lib was built. See docs for shared-lib build instructions
+tar cvf 3.7.0_release.tar ./include ./lib
+mv 3.7.0_release.tar ./release/
 
 add, commit and push the lib and include directories
